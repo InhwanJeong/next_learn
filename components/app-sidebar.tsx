@@ -151,7 +151,7 @@ const data = {
 
 export function AppSidebar() {
   return (
-    <Sidebar>
+    <Sidebar className="h-full">
       <SidebarHeader className="border-b border-border">
         <SidebarMenu>
           <SidebarMenuItem>
