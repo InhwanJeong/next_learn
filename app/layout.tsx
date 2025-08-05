@@ -32,10 +32,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AppHeader />
         <SidebarProvider>
           <AppSidebar />
-          <main className="w-full h-hull">{children}</main>
+          <div className="flex flex-1 flex-col">
+            <AppHeader />
+            <main className="w-full h-hull">{children}</main>
+          </div>
         </SidebarProvider>
       </body>
     </html>
