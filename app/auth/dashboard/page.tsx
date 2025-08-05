@@ -1,6 +1,6 @@
-import { ChartAreaInteractive } from "@/components/dashboard/chart-area-interactive";
-import { DataTable } from "@/components/dashboard/data-table";
-import { SectionCards } from "@/components/dashboard/section-cards";
+import { ChartAreaInteractive } from "@/components/auth/dashboard/chart-area-interactive";
+import { DataTable } from "@/components/auth/dashboard/data-table";
+import { SectionCards } from "@/components/auth/dashboard/section-cards";
 
 import data from "./data.json";
 

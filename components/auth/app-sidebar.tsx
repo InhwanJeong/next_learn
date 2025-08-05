@@ -17,10 +17,10 @@ import {
   IconSettings,
   IconUsers,
 } from "@tabler/icons-react";
-import { NavDocuments } from "@/components/nav-documents";
-import { NavMain } from "@/components/nav-main";
-import { NavSecondary } from "@/components/nav-secondary";
-import { NavUser } from "@/components/nav-user";
+import { NavDocuments } from "@/components/auth/nav-documents";
+import { NavMain } from "@/components/auth/nav-main";
+import { NavSecondary } from "@/components/auth/nav-secondary";
+import { NavUser } from "@/components/auth/nav-user";
 import {
   Sidebar,
   SidebarContent,
@@ -41,7 +41,7 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "/dashboard",
+      url: "/auth/dashboard",
       icon: IconDashboard,
     },
     {

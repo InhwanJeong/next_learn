@@ -1,6 +1,6 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import { AppHeader } from "@/components/app-header";
+import { AppSidebar } from "@/components/auth/app-sidebar";
+import { AppHeader } from "@/components/auth/app-header";
 
 export default function AuthLayout({
   children, // will be a page or nested layout
