@@ -41,7 +41,7 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "/auth/dashboard",
+      url: "/dashboard",
       icon: IconDashboard,
     },
     {

@@ -56,7 +56,7 @@ export function LoginForm({
                 </div>
               </div>
               <div className="flex flex-col gap-3">
-                <Link href="/auth/dashboard">
+                <Link href="/dashboard">
                   <Button type="submit" className="w-full">
                     로그인
                   </Button>
