@@ -74,7 +74,10 @@ export function LoginForm({
       </Card>
       <div className="text-xs text-gray-500 ml-4">
         * 로그인을 하시면{" "}
-        <a className="underline underline-offset-4">이용약관</a> 과 &nbsp;
+        <Link className="underline underline-offset-4" href="/terms">
+          이용약관
+        </Link>{" "}
+        과 &nbsp;
         <a className="underline underline-offset-4">개인정보 처리방침</a> 에
         동의하게 됩니다.
       </div>
