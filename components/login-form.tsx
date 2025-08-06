@@ -78,8 +78,10 @@ export function LoginForm({
           이용약관
         </Link>{" "}
         과 &nbsp;
-        <a className="underline underline-offset-4">개인정보 처리방침</a> 에
-        동의하게 됩니다.
+        <Link className="underline underline-offset-4" href="/privacy-policy">
+          개인정보 처리방침
+        </Link>{" "}
+        에 동의하게 됩니다.
       </div>
     </div>
   );
