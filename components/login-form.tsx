@@ -65,7 +65,7 @@ export function LoginForm({
             </div>
             <div className="mt-4 text-xs text-gray-500">
               - 아직 계정이 없으신가요? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-              <a href="#" className="underline underline-offset-4">
+              <a href="/sign-in" className="underline underline-offset-4">
                 회원가입하기
               </a>
             </div>
