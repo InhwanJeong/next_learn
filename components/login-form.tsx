@@ -3,14 +3,48 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import Link from "next/link";
 import { PasswordInput } from "./ui/password-input";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useRouter } from "next/navigation";
+
+const formSchema = z.object({
+  email: z.email("올바른 이메일 주소를 입력해주세요."),
+  password: z.string().min(6, "비밀번호는 최소 6자 이상이어야 합니다."),
+  remember: z.boolean().optional(),
+});
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
+  const router = useRouter();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+      remember: false,
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    router.push("/dashboard");
+  }
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <div className="ml-6">
@@ -21,55 +55,95 @@ export function LoginForm({
           <CardTitle>로그인</CardTitle>
         </CardHeader>
         <CardContent>
-          <form>
-            <div className="flex flex-col gap-6">
-              <div className="grid gap-3">
-                <Label htmlFor="email">이메일</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="me@example.com"
-                  required
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)}>
+              <div className="flex flex-col gap-6">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem className="grid gap-3">
+                      <FormLabel>이메일</FormLabel>
+                      <FormControl>
+                        <Input
+                          {...field}
+                          id="email"
+                          type="email"
+                          placeholder="me@example.com"
+                          required
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div className="grid gap-3">
-                <div className="flex items-center">
-                  <Label htmlFor="password">비밀번호</Label>
-                  <a
-                    href="#"
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline mr-4"
-                  >
-                    비밀번호를 잊으셨나요?
-                  </a>
-                </div>
-                <PasswordInput
-                  id="password"
-                  type="password"
-                  placeholder="************"
-                  required
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem className="grid gap-3">
+                      <div className="flex items-center">
+                        <FormLabel>비밀번호</FormLabel>
+                        <a
+                          href="#"
+                          className="ml-auto inline-block text-sm underline-offset-4 hover:underline mr-4"
+                        >
+                          비밀번호를 잊으셨나요?
+                        </a>
+                      </div>
+                      <FormControl>
+                        <PasswordInput
+                          {...field}
+                          id="password"
+                          type="password"
+                          placeholder="************"
+                          required
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Input id="remember" type="checkbox" className="h-4 w-4" />
-                  <Label htmlFor="remember">로그인 상태 유지</Label>
-                </div>
-              </div>
-              <div className="flex flex-col gap-3">
-                <Link href="/dashboard">
+
+                <FormField
+                  control={form.control}
+                  name="remember"
+                  render={({ field }) => (
+                    <FormItem className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <FormControl>
+                          <Checkbox
+                            id="remember"
+                            checked={field.value ?? false}
+                            onCheckedChange={(checked) =>
+                              checked
+                                ? field.onChange(true)
+                                : field.onChange(false)
+                            }
+                            className="h-4 w-4"
+                          />
+                        </FormControl>
+                        <FormLabel>로그인 상태 유지</FormLabel>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <FormControl className="flex flex-col gap-3">
                   <Button type="submit" className="w-full">
                     로그인
                   </Button>
-                </Link>
+                </FormControl>
               </div>
-            </div>
-            <div className="mt-4 text-xs text-gray-500">
-              - 아직 계정이 없으신가요? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-              <a href="/auth/sign-in" className="underline underline-offset-4">
-                회원가입하기
-              </a>
-            </div>
-          </form>
+              <FormDescription className="mt-4 text-xs text-gray-500">
+                - 아직 계정이 없으신가요? &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <a
+                  href="/auth/sign-in"
+                  className="underline underline-offset-4"
+                >
+                  회원가입하기
+                </a>
+              </FormDescription>
+            </form>
+          </Form>
         </CardContent>
       </Card>
       <div className="text-xs text-gray-500 ml-4">
