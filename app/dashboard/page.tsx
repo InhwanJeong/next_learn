@@ -3,7 +3,7 @@ import { DataTable } from "@/components/dashboard/data-table";
 import { SectionCards } from "@/components/dashboard/section-cards";
 
 export default async function Home() {
-  const data = await fetch("/api/dashboard")
+  const data = await fetch("http://localhost:3000/api/dashboard")
     .then((res) => res.json())
     .catch((err) => {
       console.error("Failed to fetch dashboard data:", err);
