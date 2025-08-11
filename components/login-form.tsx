@@ -16,9 +16,9 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
 } from "@/components/ui/form";
 import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 
 const formSchema = z.object({
   email: z.email("올바른 이메일 주소를 입력해주세요."),
@@ -41,8 +41,14 @@ export function LoginForm({
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    router.push("/dashboard");
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const res = await signIn("credentials", { ...values, redirect: false });
+
+    if (res?.error === undefined && res?.ok) {
+      router.push("/dashboard");
+    } else {
+      alert("로그인 실패: 이메일 또는 비밀번호를 확인하세요.");
+    }
   }
 
   return (
